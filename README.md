@@ -1,6 +1,6 @@
 ## 📷 Demo Link
 
-- [GitHub Pages](https://github.com/xkintaro/kintaro-sharp)
+- [GitHub Pages](https://xkintaro.github.io/kintaro-sharp/)
 
 ## 📋 About
 
