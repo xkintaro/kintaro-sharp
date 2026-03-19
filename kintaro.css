@@ -1,0 +1,919 @@
+﻿/**********root**********/
+
+:root {
+  --darkcolor: hsl(222, 25%, 10%);
+  --lightcolor: hsl(218, 39%, 14%);
+  --HoverAndFocus: hsl(211, 100%, 50%);
+  --bordercolor: #aaa;
+  --textcolor: #fff;
+  --fadecolor: #a5a5a5;
+  --red: #ff0000;
+  --green: #20be20;
+  --blue: #2091d8;
+  --purple: #a020f0;
+}
+
+/**********root-end**********/
+
+/**********reset**********/
+
+::-webkit-scrollbar {
+  background: transparent;
+  width: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--lightcolor);
+  border-radius: 20px;
+  border: 2px solid var(--darkcolor);
+}
+
+::placeholder {
+  opacity: 50%;
+  color: var(--textcolor);
+}
+
+/**********reset-end**********/
+
+/**********kintaro-floating-layout**********/
+
+.kintaro-floating-layout {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  border-radius: 10px;
+}
+
+/**********kintaro-floating-layout-end**********/
+
+/**********kintaro-textbox**********/
+
+.kintaro-textbox {
+  transition: all 0.3s ease;
+  background-color: transparent;
+  border-radius: 10px;
+  padding: 0 15px;
+  height: 50px;
+  border: 1px solid var(--bordercolor);
+  outline: none;
+  font-size: 16px;
+  color: var(--textcolor);
+}
+
+.kintaro-textbox:focus {
+  border: 1px solid var(--HoverAndFocus);
+}
+
+/**********kintaro-textbox-end**********/
+
+/**********kintaro-floating-textbox**********/
+
+.kintaro-floating-textbox {
+  height: 60px;
+  padding-right: 15px;
+  padding-left: 15px;
+  padding-top: 10px;
+  font-size: 16px;
+  border: 1px solid var(--bordercolor);
+  outline: none;
+  background-color: transparent;
+  border-radius: 10px;
+  resize: vertical;
+  z-index: 2;
+  color: var(--textcolor);
+}
+
+.kintaro-floating-label {
+  position: absolute;
+  transition: 0.1s ease all;
+  z-index: 1;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  opacity: 50%;
+  color: var(--textcolor);
+}
+
+.kintaro-floating-textbox:focus {
+  border: 1px solid var(--HoverAndFocus);
+}
+
+.kintaro-floating-textbox:focus + .kintaro-floating-label {
+  color: var(--HoverAndFocus);
+  top: 15px;
+  font-size: 14px;
+  opacity: 100%;
+}
+
+.kintaro-floating-textbox:not(:placeholder-shown) + .kintaro-floating-label {
+  top: 15px;
+  font-size: 14px;
+}
+
+/**********kintaro-floating-textbox-end**********/
+
+/**********kintaro-floating-icon-textbox**********/
+
+.kintaro-floating-icon-textbox {
+  height: 60px;
+  padding-right: 50px;
+  padding-left: 15px;
+  padding-top: 10px;
+  font-size: 16px;
+  border: 1px solid var(--bordercolor);
+  outline: none;
+  background-color: transparent;
+  border-radius: 10px;
+  resize: vertical;
+  z-index: 2;
+  color: var(--textcolor);
+}
+
+.kintaro-floating-icon-label {
+  position: absolute;
+  transition: 0.1s ease all;
+  z-index: 1;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  opacity: 50%;
+  color: var(--textcolor);
+}
+
+.kintaro-floating-icon-image {
+  position: absolute;
+  right: 10px;
+  display: none;
+  cursor: pointer;
+  width: 30px;
+  height: 30px;
+  object-fit: cover;
+  border-radius: 50%;
+  z-index: 3;
+}
+
+.kintaro-floating-icon-textbox:focus {
+  border: 1px solid var(--HoverAndFocus);
+}
+
+.kintaro-floating-icon-textbox:focus + .kintaro-floating-icon-label {
+  color: var(--HoverAndFocus);
+  top: 15px;
+  font-size: 14px;
+  opacity: 100%;
+}
+
+.kintaro-floating-icon-textbox:not(:placeholder-shown)
+  + .kintaro-floating-icon-label {
+  top: 15px;
+  font-size: 14px;
+}
+
+.kintaro-floating-icon-textbox:not(:placeholder-shown)
+  ~ .kintaro-floating-icon-image {
+  display: block;
+}
+
+.kintaro-floating-icon-image:hover {
+  box-shadow: 0 0 5px var(--HoverAndFocus);
+}
+
+/**********kintaro-floating-icon-textbox-end**********/
+
+/**********kintaro-floating-clear-icon-textbox**********/
+
+.kintaro-floating-clear-icon-textbox {
+  height: 60px;
+  padding-right: 50px;
+  padding-left: 15px;
+  padding-top: 10px;
+  font-size: 16px;
+  border: 1px solid var(--bordercolor);
+  outline: none;
+  background-color: transparent;
+  border-radius: 10px;
+  resize: vertical;
+  z-index: 2;
+  color: var(--textcolor);
+}
+
+.kintaro-floating-clear-icon-label {
+  position: absolute;
+  transition: 0.1s ease all;
+  z-index: 1;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  opacity: 50%;
+  color: var(--textcolor);
+}
+
+.kintaro-floating-clear-icon-image {
+  position: absolute;
+  right: 10px;
+  display: none;
+  cursor: pointer;
+  width: 30px;
+  height: 30px;
+  object-fit: cover;
+  border-radius: 50%;
+  z-index: 3;
+  transform: rotate(45deg);
+  font-size: 22px;
+  color: var(--textcolor);
+}
+
+.kintaro-floating-clear-icon-textbox:focus {
+  border: 1px solid var(--HoverAndFocus);
+}
+
+.kintaro-floating-clear-icon-textbox:focus
+  + .kintaro-floating-clear-icon-label {
+  color: var(--HoverAndFocus);
+  top: 15px;
+  font-size: 14px;
+  opacity: 100%;
+}
+
+.kintaro-floating-clear-icon-textbox:not(:placeholder-shown)
+  + .kintaro-floating-clear-icon-label {
+  top: 15px;
+  font-size: 14px;
+}
+
+.kintaro-floating-clear-icon-textbox:not(:placeholder-shown)
+  ~ .kintaro-floating-clear-icon-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kintaro-floating-clear-icon-image:hover {
+  box-shadow: 0 0 5px var(--HoverAndFocus);
+}
+
+/**********kintaro-floating-clear-icon-textbox-end**********/
+
+/**********kintaro-multiline**********/
+
+.kintaro-multiline {
+  transition: all 0.5s ease;
+  background-color: transparent;
+  height: 100%;
+  resize: none;
+  border-radius: 10px;
+  border: 1px solid var(--bordercolor);
+  outline: none;
+  padding: 15px;
+  font-size: 16px;
+  color: var(--textcolor);
+}
+
+.kintaro-multiline:focus {
+  border: 1px solid var(--HoverAndFocus);
+}
+
+/**********kintaro-multiline-end**********/
+
+/**********kintaro-floating-multiline**********/
+
+.kintaro-floating-multiline {
+  height: 100%;
+  padding-right: 15px;
+  padding-left: 15px;
+  padding-top: 35px;
+  font-size: 16px;
+  border: 1px solid var(--bordercolor);
+  outline: none;
+  background-color: transparent;
+  border-radius: 10px;
+  resize: vertical;
+  z-index: 2;
+  resize: none;
+  color: var(--textcolor);
+}
+
+.kintaro-floating-multiline-label {
+  position: absolute;
+  transition: 0.1s ease all;
+  z-index: 1;
+  left: 15px;
+  top: 20px;
+  pointer-events: none;
+  opacity: 50%;
+  color: var(--textcolor);
+}
+
+.kintaro-floating-multiline:focus {
+  border: 1px solid var(--HoverAndFocus);
+}
+
+.kintaro-floating-multiline:focus + .kintaro-floating-multiline-label {
+  color: var(--HoverAndFocus);
+  top: 15px;
+  font-size: 14px;
+  opacity: 100%;
+}
+
+.kintaro-floating-multiline:not(:placeholder-shown)
+  + .kintaro-floating-multiline-label {
+  top: 15px;
+  font-size: 14px;
+}
+
+/**********kintaro-floating-multiline-end**********/
+
+/**********kintaro-floating-icon-multiline**********/
+
+.kintaro-floating-icon-multiline {
+  height: 100%;
+  padding-right: 15px;
+  padding-left: 15px;
+  padding-top: 35px;
+  font-size: 16px;
+  border: 1px solid var(--bordercolor);
+  outline: none;
+  background-color: transparent;
+  border-radius: 10px;
+  resize: vertical;
+  z-index: 2;
+  resize: none;
+  color: var(--textcolor);
+}
+
+.kintaro-floating-multiline-icon-image {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: none;
+  cursor: pointer;
+  width: 30px;
+  height: 30px;
+  object-fit: cover;
+  border-radius: 50%;
+  z-index: 3;
+}
+
+.kintaro-floating-icon-multiline:focus {
+  border: 1px solid var(--HoverAndFocus);
+}
+
+.kintaro-floating-icon-multiline:focus + .kintaro-floating-multiline-label {
+  color: var(--HoverAndFocus);
+  top: 15px;
+  font-size: 14px;
+  opacity: 100%;
+}
+
+.kintaro-floating-icon-multiline:not(:placeholder-shown)
+  + .kintaro-floating-multiline-label {
+  top: 15px;
+  font-size: 14px;
+}
+
+.kintaro-floating-icon-multiline:not(:placeholder-shown)
+  ~ .kintaro-floating-multiline-icon-image {
+  display: block;
+}
+
+.kintaro-floating-multiline-icon-image:hover {
+  box-shadow: 0 0 5px var(--HoverAndFocus);
+}
+
+/**********kintaro-floating-icon-multiline-end**********/
+
+/**********kintaro-button**********/
+
+.kintaro-button {
+  border: 1px solid var(--bordercolor);
+  background-color: transparent;
+  transition: all 0.5s ease;
+  border-radius: 10px;
+  height: 50px;
+  padding: 0 25px;
+  font-size: 16px;
+  color: var(--textcolor);
+  display: flex;
+  outline: none;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.kintaro-button:hover {
+  border: 1px solid var(--HoverAndFocus);
+  color: var(--HoverAndFocus);
+}
+
+/**********kintaro-button-end**********/
+
+/**********kintaro-fill-button**********/
+
+.kintaro-fill-button {
+  border: none;
+  background-color: var(--lightcolor);
+  transition: all 0.5s ease;
+  border-radius: 10px;
+  height: 50px;
+  padding: 0 25px;
+  font-size: 16px;
+  color: var(--textcolor);
+  display: flex;
+  outline: none;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.kintaro-fill-button:hover {
+  background-color: var(--HoverAndFocus);
+}
+
+/**********kintaro-fill-button-end**********/
+
+/**********kintaro-file**********/
+
+.kintaro-file::-webkit-file-upload-button {
+  background-color: transparent;
+  outline: none;
+  padding: 10px 20px;
+  cursor: pointer;
+  border: none;
+  border-right: 1px solid var(--bordercolor);
+  color: var(--textcolor);
+  transition: all 0.5s ease;
+  margin-right: 20px;
+}
+
+.kintaro-file {
+  transition: all 0.5s ease;
+  background-color: transparent;
+  cursor: pointer;
+  border: 1px solid var(--bordercolor);
+  font-size: 18px;
+  color: var(--fadecolor);
+  border-radius: 10px;
+}
+
+.kintaro-file:hover {
+  border: 1px solid var(--HoverAndFocus);
+}
+
+/**********kintaro-file-end**********/
+
+.kintaro-dots-container {
+  position: relative;
+  display: inline-block;
+}
+
+.kintaro-dots-icon {
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  pointer-events: all;
+  border-radius: 50%;
+  padding: 5px;
+}
+
+.kintaro-dots-icon-container {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 40px;
+  height: 40px;
+  justify-content: center;
+  align-items: center;
+  padding: 5px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.kintaro-dots-icon-container:hover {
+  background-color: var(--HoverAndFocus);
+}
+
+.kintaro-dots-icon-container-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--textcolor);
+}
+
+.kintaro-dots-nav {
+  display: none;
+  position: absolute;
+  right: 0;
+  width: 120px;
+  background-color: var(--lightcolor);
+  border-radius: 10px;
+  z-index: 99;
+}
+
+.kintaro-dots-nav-link {
+  color: var(--textcolor);
+  display: block;
+  width: 100%;
+  padding: 10px;
+}
+
+.kintaro-dots-nav-link:first-child {
+  border-radius: 10px 10px 0 0;
+}
+
+.kintaro-dots-nav-link:last-child {
+  border-radius: 0 0 10px 10px;
+}
+
+.kintaro-dots-nav-link:hover {
+  background-color: var(--HoverAndFocus);
+}
+
+p {
+  color: #fff !important;
+}
+
+.kintaro-system-message-container {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9998;
+  width: 100%;
+  height: 100%;
+  background-color: rgb(0, 0, 0, 0.3);
+  backdrop-filter: blur(5px);
+}
+
+.kintaro-system-message-box {
+  max-width: 600px;
+  min-width: 350px;
+  z-index: 9999;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: var(--lightcolor);
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.kintaro-close-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 32px;
+  transform: rotate(45deg);
+  user-select: none;
+  color: var(--textcolor);
+}
+
+.kintaro-close-button:hover {
+  color: var(--HoverAndFocus);
+}
+
+@media screen and (max-width: 400px) {
+  .kintaro-system-message-box {
+    min-width: 80%;
+  }
+}
+
+/**********kintaro-grid**********/
+
+.kintaro-container {
+  padding: 0 100px;
+  max-width: 1920px;
+  margin: 0 auto;
+}
+
+@media screen and (max-width: 1500px) {
+  .kintaro-container {
+    padding: 0 30px;
+  }
+}
+
+@media screen and (max-width: 1200px) {
+  .kintaro-container {
+    padding: 0 10px;
+  }
+}
+
+.container-full {
+  padding: 0;
+  max-width: none;
+}
+
+.header-container {
+  max-width: none;
+  margin: 0;
+}
+
+.flexdirection-column {
+  flex-direction: column;
+}
+
+/**********display**********/
+
+.display-block {
+  display: block;
+}
+
+.display-flex {
+  display: flex;
+}
+
+.display-grid {
+  display: grid;
+}
+
+/**********display-end**********/
+
+/**********justifyContent**********/
+
+.justifyContent-spacebetween {
+  justify-content: space-between;
+}
+
+.justifycontent-left {
+  justify-content: left;
+}
+
+.justifycontent-center {
+  justify-content: center;
+}
+
+.justifycontent-right {
+  justify-content: right;
+}
+
+/**********justifyContent-end**********/
+
+/**********alignItems**********/
+
+.alignitems-left {
+  align-items: left;
+}
+
+.alignitems-center {
+  align-items: center;
+}
+
+.alignitems-right {
+  align-items: right;
+}
+
+/**********alignItems-end**********/
+
+/**********textalign**********/
+
+.textalign-left {
+  text-align: left;
+}
+
+.textalign-center {
+  text-align: center;
+}
+
+.textalign-right {
+  text-align: right;
+}
+
+/**********textalign-end**********/
+
+/**********position**********/
+
+.position-relative {
+  position: relative;
+}
+
+.position-absolute {
+  position: absolute;
+}
+
+/**********position-end**********/
+
+.w100 {
+  width: 100%;
+}
+
+.w12 {
+  width: 100%;
+  height: fit-content;
+}
+
+.w11 {
+  width: 91%;
+  height: fit-content;
+}
+
+.w10 {
+  width: 83%;
+  height: fit-content;
+}
+
+.w9 {
+  width: 75%;
+  height: fit-content;
+}
+
+.w8 {
+  width: 66%;
+  height: fit-content;
+}
+
+.w7 {
+  width: 58%;
+  height: fit-content;
+}
+
+.w6 {
+  width: 50%;
+  height: fit-content;
+}
+
+.w5 {
+  width: 42%;
+  height: fit-content;
+}
+
+.w4 {
+  width: 33%;
+  height: fit-content;
+}
+
+.w3 {
+  width: 25%;
+  height: fit-content;
+}
+
+.w2 {
+  width: 16%;
+  height: fit-content;
+}
+
+.w1 {
+  width: 8%;
+  height: fit-content;
+}
+
+@media screen and (max-width: 1000px) {
+  .kintaro-row {
+    display: block;
+  }
+
+  .kintaro-row > .kintaro-column {
+    width: 100%;
+  }
+
+  .kintaro-row > .kintaro-column.w10 {
+    width: 100%;
+  }
+
+  .kintaro-row > .kintaro-column.w9 {
+    width: 100%;
+  }
+
+  .kintaro-row > .kintaro-column.w8 {
+    width: 100%;
+  }
+
+  .kintaro-row > .kintaro-column.w7 {
+    width: 100%;
+  }
+
+  .kintaro-row > .kintaro-column.w6 {
+    width: 100%;
+  }
+
+  .kintaro-row > .kintaro-column.w5 {
+    width: 100%;
+  }
+
+  .kintaro-row > .kintaro-column.w4 {
+    width: 100%;
+  }
+
+  .kintaro-row > .kintaro-column.w3 {
+    width: 100%;
+  }
+
+  .kintaro-row > .kintaro-column.w2 {
+    width: 100%;
+  }
+
+  .kintaro-row > .kintaro-column.w1 {
+    width: 100%;
+  }
+}
+
+/**********kintaro-grid-end**********/
+
+.opacity-0 {
+  opacity: 0;
+}
+
+.h100 {
+  height: 100%;
+}
+
+.logo {
+  width: 125px;
+  height: fit-content;
+}
+
+.title {
+  text-shadow: 1px 1px 1px var(--fadecolor);
+}
+
+.text {
+  color: var(--textcolor);
+}
+
+.fade {
+  color: var(--fadecolor);
+}
+
+.mini {
+  font-size: 12px;
+}
+
+.bold {
+  font-weight: bold;
+}
+
+.icon {
+  width: 30px;
+  height: 30px;
+}
+
+.cursor-poiner {
+  cursor: pointer;
+}
+
+.form {
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.dark {
+  background-color: var(--darkcolor);
+}
+
+.light {
+  background-color: var(--lightcolor);
+}
+
+.overflow-Auto {
+  overflow: auto;
+}
+
+.border {
+  border: 1px solid var(--bordercolor);
+}
+
+.border-none {
+  border: none;
+}
+
+.red {
+  color: #fff;
+  background-color: var(--red);
+}
+
+.red:hover {
+  background-color: var(--red);
+}
+
+.green {
+  color: #fff;
+  background-color: var(--green);
+}
+
+.green:hover {
+  background-color: var(--green);
+}
+
+.blue {
+  color: #fff;
+  background-color: var(--blue);
+}
+
+.blue:hover {
+  background-color: var(--blue);
+}
+
+.purple {
+  color: #fff;
+  background-color: var(--purple);
+}
+
+.purple:hover {
+  background-color: var(--purple);
+}

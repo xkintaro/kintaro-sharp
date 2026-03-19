@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>kintaro sharp js-alternative</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="stylesheet" href="update.css" />
+  <style>
+    * {
+      font-family: sans-serif;
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      transition: 0.3s all ease;
+    }
+
+    body {
+      padding: 30px;
+      background-color: var(--lightcolor);
+    }
+
+    h1 {
+      margin: 10px 0;
+      color: var(--textcolor);
+    }
+
+    .kintaro-css-box {
+      margin: 10px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background-color: var(--darkcolor);
+      border-radius: 20px;
+      padding: 20px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="kintaro-css-box">
+    <h1>kintaro system message</h1>
+    <div class="kintaro-css-output">
+      <button class="kintaro-fill-button" onclick="kintaroSystemMessageContainerLogoutFormOpen()">
+        System message box
+      </button>
+      <div class="kintaro-system-message-container" id="kintaroSystemMessageContainerLogoutForm">
+        <div class="kintaro-system-message-box">
+          <div class="kintaro-column w12 justifycontent-right display-flex">
+            <span class="kintaro-close-button" onclick="kintaroSystemMessageContainerLogoutFormClose()">+</span>
+          </div>
+          <div class="kintaro-column marginY-20">
+            <p class="text">
+              kintaro system message box Lorem ipsum, dolor sit amet
+              consectetur adipisicing elit. Recusandae iusto optio rem minima
+              eveniet labore dolores consequuntur fugiat vitae ratione.
+              Tempore, quas quos pariatur laboriosam saepe ut cum
+              necessitatibus consequatur.
+            </p>
+          </div>
+          <div class="kintaro-column display-flex gap-10 justifycontent-right">
+            <span class="kintaro-fill-button red" onclick="kintaroSystemMessageContainerLogoutFormClose()">button</span>
+            <span class="kintaro-fill-button green"
+              onclick="kintaroSystemMessageContainerLogoutFormClose()">button</span>
+          </div>
+        </div>
+      </div>
+      <script>
+        function kintaroSystemMessageContainerLogoutFormOpen() {
+          var kintaroSystemMessageContainerLogoutForm =
+            "kintaroSystemMessageContainerLogoutForm";
+          document.getElementById(
+            kintaroSystemMessageContainerLogoutForm,
+          ).style.display = "block";
+        }
+        function kintaroSystemMessageContainerLogoutFormClose() {
+          var kintaroSystemMessageContainerLogoutForm =
+            "kintaroSystemMessageContainerLogoutForm";
+          document.getElementById(
+            kintaroSystemMessageContainerLogoutForm,
+          ).style.display = "none";
+        }
+      </script>
+    </div>
+  </div>
+
+  <div class="kintaro-css-box">
+    <h1>kintaro dots nav</h1>
+    <div class="kintaro-css-output">
+      <div class="kintaro-dots-container">
+        <div class="kintaro-dots-icon-container" onclick="dotsOpen()">
+          <div class="kintaro-dots-icon-container-dot"></div>
+          <div class="kintaro-dots-icon-container-dot"></div>
+          <div class="kintaro-dots-icon-container-dot"></div>
+        </div>
+
+        <div class="kintaro-dots-nav" id="kintaroDotsNav">
+          <span class="kintaro-dots-nav-link">link</span>
+          <span class="kintaro-dots-nav-link">link</span>
+        </div>
+      </div>
+      <script>
+        function dotsOpen() {
+          var kintaroDotsNav = "kintaroDotsNav";
+          var kintaroDotsNavElement = document.getElementById(kintaroDotsNav);
+          if (kintaroDotsNavElement.style.display === "block") {
+            kintaroDotsNavElement.style.display = "none";
+          } else {
+            var kintaroDotsNavOpen = document.querySelector(
+              '.kintaro-dots-nav[style="display: block;"]',
+            );
+            if (kintaroDotsNavOpen !== null) {
+              kintaroDotsNavOpen.style.display = "none";
+            }
+            kintaroDotsNavElement.style.display = "block";
+          }
+          document.addEventListener("click", function (event) {
+            if (!event.target.closest(".kintaro-dots-container")) {
+              kintaroDotsNavElement.style.display = "none";
+            }
+          });
+        }
+      </script>
+    </div>
+  </div>
+
+  <div class="kintaro-css-box">
+    <h1>kintaro textbox</h1>
+    <div class="kintaro-css-output">
+      <input placeholder="Kullancı Adı" type="text" class="kintaro-textbox" />
+    </div>
+  </div>
+
+  <div class="kintaro-css-box">
+    <h1>kintaro floating textbox</h1>
+    <div class="kintaro-floating-layout">
+      <input data-kintaro="kintaro-floating-textbox-1" class="kintaro-floating-textbox" type="text" />
+      <label data-kintaro="kintaro-floating-textbox-label-1" class="kintaro-floating-textbox-label">Kullanıcı
+        Adı</label>
+    </div>
+  </div>
+
+  <div class="kintaro-css-box">
+    <h1>kintaro floating icon textbox</h1>
+    <div class="kintaro-css-output">
+      <div class="kintaro-floating-layout">
+        <input data-kintaro="kintaro-floating-icon-textbox-1" class="kintaro-floating-icon-textbox" type="text"
+          placeholder="" />
+        <label data-kintaro="kintaro-floating-icon-textbox-label-1"
+          class="kintaro-floating-icon-textbox-label">Kullanıcı Adı</label>
+        <img data-kintaro="kintaro-floating-icon-textbox-image-1" src="edit-icon.png"
+          class="kintaro-floating-icon-textbox-image" />
+      </div>
+    </div>
+  </div>
+
+  <div class="kintaro-css-box">
+    <h1>kintaro multiline</h1>
+    <div class="kintaro-css-output">
+      <textarea placeholder="Kullancı Adı" class="kintaro-multiline height-150px"></textarea>
+    </div>
+  </div>
+
+  <div class="kintaro-css-box">
+    <h1>kintaro floating multiline</h1>
+    <div class="kintaro-css-output">
+      <div class="kintaro-floating-layout">
+        <textarea data-kintaro="kintaro-floating-multiline-1"
+          class="kintaro-floating-multiline height-150px"></textarea>
+        <label data-kintaro="kintaro-floating-multiline-label-1" class="kintaro-floating-multiline-label">Kullanıcı
+          Adı</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="kintaro-css-box">
+    <h1>kintaro floating icon multiline</h1>
+    <div class="kintaro-css-output">
+      <div class="kintaro-floating-layout">
+        <textarea data-kintaro="kintaro-floating-icon-multiline-1"
+          class="kintaro-floating-icon-multiline height-150px"></textarea>
+        <label data-kintaro="kintaro-floating-icon-multiline-label-1"
+          class="kintaro-floating-icon-multiline-label">Kullanıcı Adı</label>
+        <img data-kintaro="kintaro-floating-icon-multiline-image-1" src="edit-icon.png"
+          class="kintaro-floating-icon-multiline-image" />
+      </div>
+    </div>
+  </div>
+
+  <div class="kintaro-css-box">
+    <h1>kintaro button</h1>
+    <div class="kintaro-css-output">
+      <button class="kintaro-button">Button</button>
+    </div>
+  </div>
+
+  <div class="kintaro-css-box">
+    <h1>kintaro fill button</h1>
+    <div class="kintaro-css-output display-flex flexwrap-wrap gap-10">
+      <button class="kintaro-fill-button">Button</button>
+      <button class="kintaro-fill-button red">Button</button>
+      <button class="kintaro-fill-button green">Button</button>
+      <button class="kintaro-fill-button blue">Button</button>
+      <button class="kintaro-fill-button purple">Button</button>
+    </div>
+  </div>
+
+  <div class="kintaro-css-box">
+    <h1>kintaro file upload</h1>
+    <div class="kintaro-css-output">
+      <input type="file" class="kintaro-file" />
+    </div>
+  </div>
+  <script src="update.js"></script>
+</body>
+
+</html>
