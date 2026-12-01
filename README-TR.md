@@ -9,7 +9,7 @@
   <br />
 
 <div align="center">
-  <img src="logo.png" width="120" height="120" />
+  <img src="readme-assets/readme-logo.png" width="120" height="120" />
   <br />
   <br />
 
@@ -61,7 +61,9 @@ Bu projeyi, CSS öğrenmeye başladığım dönemde Bootstrap alternatifi olarak
 
 ## <a id="tech"></a> 🛠️ Teknolojiler
 
-`HTML` · `CSS` · `JavaScript`
+- `HTML`: sayfa yapısı
+- `CSS`: bileşen stilleri ve tasarım değerleri
+- `JavaScript`: `js-alternative` sürümündeki etiket etkileşimleri
 
 ## <a id="setup"></a> 🚀 Kurulum
 
@@ -89,9 +91,9 @@ Bu projeyi, CSS öğrenmeye başladığım dönemde Bootstrap alternatifi olarak
 
 ## <a id="gallery"></a> 🖼️ Galeri
 
-<img src="md/20260318152720398.jpg" width="100%" />
+<img src="readme-assets/gallery/01.jpg" width="100%" />
 
-<img src="md/20260318152720322.jpg" width="100%" />
+<img src="readme-assets/gallery/02.jpg" width="100%" />
 
 ## <a id="license"></a> 📄 Lisans
 
@@ -100,5 +102,5 @@ Bu proje MIT Lisansı altında lisanslanmıştır. Detaylar için [LICENSE](LICE
 #
 
 <p align="center">
-  <sub>❤️ Developed by "Mustafa TAŞAL" (kintaro)</sub>
+  <sub>❤️ Mustafa TAŞAL (kintaro)</sub>
 </p>

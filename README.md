@@ -9,7 +9,7 @@
   <br />
 
 <div align="center">
-  <img src="logo.png" width="120" height="120" />
+  <img src="readme-assets/readme-logo.png" width="120" height="120" />
   <br />
   <br />
 
@@ -61,7 +61,9 @@ The `js-alternative` folder holds another version of the library in which the fl
 
 ## <a id="tech"></a> 🛠️ Tech
 
-`HTML` · `CSS` · `JavaScript`
+- `HTML`: page structure
+- `CSS`: component styles and design values
+- `JavaScript`: label interactions in the `js-alternative` version
 
 ## <a id="setup"></a> 🚀 Setup
 
@@ -89,9 +91,9 @@ The `js-alternative` folder holds another version of the library in which the fl
 
 ## <a id="gallery"></a> 🖼️ Gallery
 
-<img src="md/20260318152720398.jpg" width="100%" />
+<img src="readme-assets/gallery/01.jpg" width="100%" />
 
-<img src="md/20260318152720322.jpg" width="100%" />
+<img src="readme-assets/gallery/02.jpg" width="100%" />
 
 ## <a id="license"></a> 📄 License
 
@@ -100,5 +102,5 @@ This project is licensed under the MIT License. See the [LICENSE](LICENSE) file 
 #
 
 <p align="center">
-  <sub>❤️ Developed by "Mustafa TAŞAL" (kintaro)</sub>
+  <sub>❤️ Mustafa TAŞAL (kintaro)</sub>
 </p>
